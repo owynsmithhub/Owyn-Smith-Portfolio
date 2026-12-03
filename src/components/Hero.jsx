@@ -13,10 +13,6 @@ export default function Hero() {
         <span />
       </div>
       <div className="hero-content">
-        <div className="hero-meta" aria-label="Portfolio metadata">
-          <span>OVJS / Portfolio / 2026</span>
-          <span>Informatics / HCI / Indiana University</span>
-        </div>
         <h1 id="hero-title" className="hero-title" aria-label="Owyn Smith">
           {heroWords.map((word, wordIndex) => (
             <Fragment key={word}>

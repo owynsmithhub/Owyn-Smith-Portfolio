@@ -10,39 +10,36 @@ export default function CaseStudyPage({ project }) {
       <section className="case-hero">
         <div className="section-shell case-hero-grid">
           <div className="case-hero-copy">
-            <a className="case-back-link" href="#projects">
-              Back to selected work
+            <a className="case-back-link" href="#projects" aria-label="Back to selected work">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                style={{ marginRight: 8, verticalAlign: '-3px' }}
+              >
+                <path d="M19 12H5" />
+                <path d="m12 19-7-7 7-7" />
+              </svg>
+              Selected work
             </a>
             <p className="case-kicker">UX/UI case study{project.status ? ` · ${project.status}` : ''}</p>
             <h1>{project.title}</h1>
             <p className="case-subtitle">{project.subtitle}</p>
           </div>
-          <dl className="case-meta">
-            <div>
-              <dt>Year</dt>
-              <dd>{project.year}</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd className="case-status-badge">
-                <span
-                  className={`status-dot status-dot-${project.status?.toLowerCase().replace(/\s+/g, '-')}`}
-                  aria-hidden="true"
-                />
-                {project.status}
-              </dd>
-            </div>
-            <div>
-              <dt>Context</dt>
-              <dd>{project.context}</dd>
-            </div>
+          <dl className="case-meta case-meta-condensed">
             <div>
               <dt>Role</dt>
               <dd>{project.role}</dd>
             </div>
             <div>
-              <dt>Focus</dt>
-              <dd>{project.discipline}</dd>
+              <dt>Year</dt>
+              <dd>{project.year}</dd>
             </div>
             <div>
               <dt>Team</dt>
@@ -79,52 +76,29 @@ export default function CaseStudyPage({ project }) {
         </div>
       </section>
 
-      <nav className="case-toc section-shell" aria-label={`${project.title} case study chapters`} data-reveal>
-        <p>Jump to</p>
-        <div>
-          {project.chapters.map((chapter) => (
-            <button
-              type="button"
-              key={chapter.number}
-              onClick={() => {
-                const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                  ? 'auto'
-                  : 'smooth';
-                document
-                  .getElementById(`${project.slug}-chapter-${chapter.number}`)
-                  ?.scrollIntoView({ behavior });
-              }}
-            >
-              <span>{chapter.number}</span>
-              {chapter.eyebrow}
-            </button>
-          ))}
-        </div>
-      </nav>
-
       <div className="case-chapters">
-        {project.chapters.map((chapter, index) => (
+        {project.chapters.map((chapter) => (
           <section
-            className={`case-chapter ${index % 2 === 1 ? 'case-chapter-reverse' : ''}`}
+            className="case-chapter"
             id={`${project.slug}-chapter-${chapter.number}`}
             key={chapter.number}
             data-reveal
           >
-            <div className="section-shell case-chapter-grid">
-              <figure className="case-chapter-media">
-                <img src={chapter.image} alt={chapter.imageAlt} loading="lazy" decoding="async" />
-                <figcaption>{chapter.number} / {chapter.eyebrow}</figcaption>
-              </figure>
+            <div className="section-shell case-chapter-stack">
               <div className="case-chapter-copy">
-                <p className="case-section-label">{chapter.number} / {chapter.eyebrow}</p>
+                <p className="case-section-label">{chapter.eyebrow}</p>
                 <h2>{chapter.title}</h2>
                 <p>{chapter.copy}</p>
-                <ul>
-                  {chapter.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
               </div>
+              <figure className="case-chapter-media">
+                <img src={chapter.image} alt={chapter.imageAlt} loading="lazy" decoding="async" />
+                <figcaption>{chapter.eyebrow}</figcaption>
+              </figure>
+              <ul className="case-chapter-bullets">
+                {chapter.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
             </div>
           </section>
         ))}

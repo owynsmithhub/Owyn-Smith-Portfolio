@@ -2,7 +2,8 @@ import h2goEarly from '../assets/projects/h2go/h2go-4.jpg';
 import h2goMid from '../assets/projects/h2go/exports/h2go-reward-meter.png';
 import h2goTesting from '../assets/projects/h2go/h2go-6.jpg';
 import h2goUpdated from '../assets/projects/h2go/exports/h2go-leaderboard.png';
-import h2goFinal from '../assets/projects/h2go/exports/h2go-home-final.png';
+import h2goFinal from '../assets/projects/h2go/exports/h2go-cover-final.png';
+import h2goFinalIteration from '../assets/projects/h2go/exports/h2go-final-iteration.png';
 import campusEarly from '../assets/projects/campus-transit/campus-04.jpg';
 import campusFinalized from '../assets/projects/campus-transit/exports/transit-screen-2.png';
 import campusTesting from '../assets/projects/campus-transit/campus-07.jpg';
@@ -10,10 +11,10 @@ import campusFinal from '../assets/projects/campus-transit/exports/transit-scree
 import campusNavigation from '../assets/projects/campus-transit/exports/transit-screen-3.png';
 
 export const prototypeUrl =
-  'https://www.figma.com/proto/z1YGHPTv5gqfN48tbeN4fb/H2Go-Proto?content-scaling=fixed&kind=proto&node-id=94-357&page-id=0%3A1&scaling=scale-down&starting-point-node-id=94%3A237';
+  'https://www.figma.com/design/DCzku4eqh3VlxppYSXnKM0/Untitled?node-id=0-1';
 
 const prototypeEmbedUrl =
-  'https://embed.figma.com/proto/z1YGHPTv5gqfN48tbeN4fb/H2Go-Proto?page-id=0%3A1&node-id=94-357&p=f&viewport=193%2C108%2C0.15&scaling=scale-down&content-scaling=fixed&starting-point-node-id=94%3A237&embed-host=share';
+  'https://embed.figma.com/design/DCzku4eqh3VlxppYSXnKM0/Untitled?node-id=0-1&embed-host=share';
 
 export const campusPrototypeUrl =
   'https://www.figma.com/proto/QrD7MjkD3ae9pkmJZLhtXL/Prototype-3.0?node-id=0-1&scaling=scale-down';
@@ -99,7 +100,7 @@ export const caseStudies = {
         title: 'A clearer dashboard connects progress, action, and reward.',
         copy:
           'The refined experience adds actual scores, more intuitive symbols, and a prominent check-in button. Hourly check-ins, rewards, and the EcoMap bring the research themes together in one compact mobile system.',
-        image: h2goUpdated,
+        image: h2goFinalIteration,
         imageAlt: 'Before and after comparison of the H2Go dashboard showing refined scores, icons, and check-in control.',
         bullets: [
           'Actual point values make rewards easier to interpret.',
