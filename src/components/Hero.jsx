@@ -42,7 +42,7 @@ export default function Hero() {
         </div>
         <p className="hero-subtitle">
           I design usable interfaces, prototype interactions, and build the
-          front-end systems behind them.
+          systems behind them.
         </p>
         <div className="hero-buttons" aria-label="Hero links">
           <a className="button button-primary" href="#projects">
